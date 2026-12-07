@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local vector store (built during ingestion/deploy)
+chroma_db/
+data/chroma/
+
+# OS files
+.DS_Store
+Thumbs.db
+data/chroma/

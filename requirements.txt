@@ -1,0 +1,8 @@
+openpyxl
+pandas
+fastembed
+chromadb
+groq
+python-dotenv
+streamlit
+pytest
