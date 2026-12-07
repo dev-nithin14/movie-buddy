@@ -15,9 +15,8 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Local vector store (built during ingestion/deploy)
+# Local scratch vector store
 chroma_db/
-data/chroma/
 
 # OS files
 .DS_Store
