@@ -143,19 +143,17 @@ All phases strictly use **free models, free tools, and free-tier limits** (Pytho
 
 ## Phase 7: UI
 
-- **Goal:** Build a clean, responsive web chat UI with all required elements and mandatory TMDB/JustWatch attribution.
+- **Goal:** Connect the static cinematic UI ([ui/index.html](file:///c:/Users/NITHIN%20B%20C/OneDrive/Desktop/movie%20buddy/ui/index.html)) to the Phase 4–6 backend via a lightweight Python **FastAPI + Uvicorn** server (`src/app.py`) ready for Render's 512 MB RAM free tier, without altering the visual design.
 - **Tasks:**
-  1. Implement the UI (e.g., Streamlit or FastAPI + HTML/CSS) with:
-     - Welcome message introducing Movie Buddy.
-     - **4 clickable example prompts** (covering vibe, language/runtime/free filters, `"more like"`, and watch-with context).
-     - Chat input box with conversation display.
-     - Structured **result cards** showing title, Movie/Series, year, language, runtime/seasons, rating, `hook`, why it matches, India `Where to watch` (`platform_group`, `access_type`, `as_of`), and `tmdb_url` link (plus optional `poster_url`).
-  2. Add the mandatory static footer at the bottom of the UI:
-     > *This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.*
-  3. Ensure no login, user account, or persistent watch-history UI exists.
+  1. Build `src/app.py` with FastAPI:
+     - `GET /` serves `ui/index.html`.
+     - `GET /health` returns `{"status": "ok"}`.
+     - `POST /api/chat` runs `generate_response(query, top_k=5)` (Phase 6 guardrails → Phase 4 retrieval → Phase 5 Groq → Phase 6 output check) and returns `status`, `answer`, structured `cards` (up to 5), and `relax_suggestions`.
+  2. Wire `ui/index.html` `<script>` to call `POST /api/chat` on form submit and example-chip clicks, rendering the grounded answer, up to 5 movie/series cards (with `poster_url`, `platform_group`, `access_type`, `as_of`, and `tmdb_url`), and the zero-match relaxation callout while keeping the design intact.
+  3. Keep the mandatory TMDB/JustWatch footer visible across all states, with no login or watch history.
 - **Exit Criteria:**
-  - Welcome message, 4 example prompts, chat box, result cards, and exact attribution footer render cleanly on desktop and mobile.
-  - Clicking any of the 4 example prompts triggers a live end-to-end recommendation.
+  - `GET /` serves `ui/index.html` cleanly.
+  - Submitting a query or clicking any of the 4 example prompts hits `POST /api/chat` and renders grounded cards or zero-match/guardrail messages end to end.
 
 ---
 
